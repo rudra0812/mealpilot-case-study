@@ -1,18 +1,39 @@
-# MealPilot
+# MealPilot · One dinner plan for a group
 
-MealPilot is an AI-assisted group meal planner. Describe a shared dinner request, compare restaurant options, and review one meal plan before taking any action.
+[Open MealPilot](https://mealpilot-one.vercel.app/) · Product case study · Read-only discovery
 
-## The problem
-A group order mixes budgets, dietary needs, delivery time, and changing menus. A vague recommendation is not enough: people need to see the choices and the limits before committing.
+A group dinner request mixes headcount, dietary needs, availability and budget. MealPilot turns the request into an editable brief and looks for one restaurant that can serve the group.
 
-## What I built
-I built a flow that turns a dinner request into an editable brief, finds restaurants and menus through Swiggy, ranks options with clear criteria, and assembles a single-restaurant meal plan. Model output is limited to extracting the request; deterministic checks handle counts, budget, allergies, restaurant eligibility, and review gates.
+## Try the decision logic
 
-## Stack
-Next.js, TypeScript, Tailwind CSS, server-side Swiggy integration, and encrypted Redis sessions in production.
+> Five people, two vegetarian meals, delivery by 8 pm, ₹1,800 total.
 
-## Current status
-The public release candidate supports planning and read-only discovery. Real cart changes, coupons, payment and order placement are not enabled in production.
+This fictional request illustrates the boundary between language understanding and deterministic checks.
 
-## Visit
-https://mealpilot-one.vercel.app/
+```mermaid
+flowchart TD
+  A[Group request] --> B[Model extracts a draft brief]
+  B --> C{Group confirms constraints?}
+  C -->|Edit| B
+  C -->|Confirm| D[Read restaurant and menu data]
+  D --> E{Check counts, budget and eligibility}
+  E -->|No fit| F[Revisit the brief]
+  E -->|Fits| G[Rank single-restaurant plans]
+  G --> H[Review items and price]
+```
+
+| Example choice | Decision | Reason |
+| --- | --- | --- |
+| ₹1,650 with one vegetarian meal | Reject | One diner has no suitable meal. |
+| ₹1,920 with two vegetarian meals | Reject | The total exceeds the group budget. |
+| ₹1,750 with two vegetarian meals | Review | Verify availability, fees and arrival time before committing. |
+
+## System boundaries
+
+- **Next.js, TypeScript and Tailwind CSS** support editing and review.
+- **Model extraction** interprets the request. Application code checks quantities, dietary constraints, budget and eligibility. Missing allergen information requires confirmation with the restaurant.
+- **Server-side Swiggy integration** supplies discovery data. Production sessions use encrypted Redis storage.
+
+## Scope
+
+The public release candidate supports planning and read-only discovery. It cannot change a cart, apply coupons, collect payment or place an order. The figures above are examples, not live quotes.
