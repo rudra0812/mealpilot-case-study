@@ -4,6 +4,8 @@
 
 A group dinner request mixes headcount, dietary needs, availability and budget. MealPilot turns the request into an editable brief and looks for one restaurant that can serve the group.
 
+![Which plan fits five people?](docs/overview.svg)
+
 ## Try the decision logic
 
 > Five people, two vegetarian meals, delivery by 8 pm, ₹1,800 total.
